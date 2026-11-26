@@ -18,7 +18,7 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
     <main class="container">
       <router-outlet />
     </main>
-    <footer class="footer">Hotel Booking Portal · Interview assignment</footer>
+    <footer class="footer">Hotel Booking Portal</footer>
   `,
 })
 export class AppComponent {}
