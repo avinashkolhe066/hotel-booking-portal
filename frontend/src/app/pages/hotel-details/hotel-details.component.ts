@@ -57,21 +57,8 @@ import { amenityIcon, errorMessage, fieldErrorsOf, nextDayIso, nightsBetween, to
         </section>
 
         <!-- RIGHT: booking panel -->
-      </aside>
-      </div>
-
-      <div class="mobile-cta">
-        <div>
-          <strong class="price">{{ hotel.pricePerNight | currency: 'INR' : 'symbol' : '1.0-0' }}</strong>
-          <span class="muted small"> / night</span>
-        </div>
-        <button class="btn" type="button" (click)="scrollToBooking()">
-          {{ availability?.available ? 'Book now' : 'Check dates' }}
-        </button>
-      </div>
-      <div class="mobile-cta-spacer"></div>
-    }
-
+        <aside>
+          <section id="booking-panel" class="card pad booking-panel">
             <form (ngSubmit)="checkDates()">
               <label>Check-in
                 <input type="date" name="checkIn" [(ngModel)]="checkIn" [min]="today" (ngModelChange)="onCheckInChange()" />
@@ -175,6 +162,17 @@ import { amenityIcon, errorMessage, fieldErrorsOf, nextDayIso, nightsBetween, to
           </section>
         </aside>
       </div>
+
+      <div class="mobile-cta">
+        <div>
+          <strong class="price">{{ hotel.pricePerNight | currency: 'INR' : 'symbol' : '1.0-0' }}</strong>
+          <span class="muted small"> / night</span>
+        </div>
+        <button class="btn" type="button" (click)="scrollToBooking()">
+          {{ availability?.available ? 'Book now' : 'Check dates' }}
+        </button>
+      </div>
+      <div class="mobile-cta-spacer"></div>
     }
   `,
 })
@@ -206,6 +204,10 @@ export class HotelDetailsComponent implements OnInit {
 
   get nightsPreview(): number {
     return nightsBetween(this.checkIn, this.checkOut);
+  }
+
+  scrollToBooking(): void {
+    document.getElementById('booking-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   ngOnInit(): void {
